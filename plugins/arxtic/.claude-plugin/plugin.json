@@ -17,7 +17,7 @@
     "review",
     "live sections"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://arxtic.ai/integrations/",
   "supportUrl": "https://arxtic.ai/integrations/#support",
   "privacyPolicyUrl": "https://arxtic.ai/legal/privacy/",

@@ -18,7 +18,7 @@
     "companies",
     "drug programs"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://biostox.ai/integrations/",
   "supportUrl": "https://biostox.ai/integrations/#support",
   "privacyPolicyUrl": "https://biostox.ai/legal/privacy/",

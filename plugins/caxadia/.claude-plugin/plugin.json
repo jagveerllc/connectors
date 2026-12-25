@@ -18,7 +18,7 @@
     "notifications",
     "articles"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://caxadia.com/integrations/",
   "supportUrl": "https://caxadia.com/integrations/#support",
   "privacyPolicyUrl": "https://caxadia.com/legal/privacy/",

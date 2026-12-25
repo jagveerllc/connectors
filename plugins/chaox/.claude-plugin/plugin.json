@@ -18,7 +18,7 @@
     "parameter sweeps",
     "metrics"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://chaox.io/integrations/",
   "supportUrl": "https://chaox.io/integrations/#support",
   "privacyPolicyUrl": "https://chaox.io/legal/privacy/",
