@@ -1,0 +1,26 @@
+{
+  "name": "chaox",
+  "displayName": "Chaox",
+  "version": "1.0.0",
+  "description": "Write Python simulations for Chaox, plan runs and parameter sweeps that you approve, and explain the recorded results.",
+  "author": {
+    "name": "Jagveer Technologies LLC",
+    "email": "info@jagveer.com",
+    "url": "https://jagveer.com"
+  },
+  "homepage": "https://chaox.io/",
+  "repository": "https://github.com/jzingh98/connectors",
+  "license": "Apache-2.0",
+  "keywords": [
+    "simulations",
+    "python",
+    "experiments",
+    "parameter sweeps",
+    "metrics"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://chaox.io/integrations/",
+  "supportUrl": "https://chaox.io/integrations/#support",
+  "privacyPolicyUrl": "https://chaox.io/legal/privacy/",
+  "termsOfServiceUrl": "https://chaox.io/legal/terms/"
+}

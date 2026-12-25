@@ -1,0 +1,40 @@
+{
+  "name": "jagveer",
+  "owner": {
+    "name": "Jagveer Technologies LLC",
+    "email": "info@jagveer.com"
+  },
+  "description": "Claude plugins for Arxtic, Ayrport, Biostox, Caxadia, Chaox and Xygnal",
+  "plugins": [
+    {
+      "name": "arxtic",
+      "source": "./plugins/arxtic",
+      "category": "productivity"
+    },
+    {
+      "name": "ayrport",
+      "source": "./plugins/ayrport",
+      "category": "development"
+    },
+    {
+      "name": "biostox",
+      "source": "./plugins/biostox",
+      "category": "research"
+    },
+    {
+      "name": "caxadia",
+      "source": "./plugins/caxadia",
+      "category": "productivity"
+    },
+    {
+      "name": "chaox",
+      "source": "./plugins/chaox",
+      "category": "development"
+    },
+    {
+      "name": "xygnal",
+      "source": "./plugins/xygnal",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xygnal": {
+      "type": "http",
+      "url": "https://app.xygnal.ai/mcp"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "biostox",
+  "displayName": "Biostox",
+  "version": "1.0.0",
+  "description": "Research drugs, trials and biotech companies in Biostox, with a source for every claim, and follow what changes.",
+  "author": {
+    "name": "Jagveer Technologies LLC",
+    "email": "info@jagveer.com",
+    "url": "https://jagveer.com"
+  },
+  "homepage": "https://biostox.ai/",
+  "repository": "https://github.com/jzingh98/connectors",
+  "license": "Apache-2.0",
+  "keywords": [
+    "biotech",
+    "clinical trials",
+    "research",
+    "companies",
+    "drug programs"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://biostox.ai/integrations/",
+  "supportUrl": "https://biostox.ai/integrations/#support",
+  "privacyPolicyUrl": "https://biostox.ai/legal/privacy/",
+  "termsOfServiceUrl": "https://biostox.ai/legal/terms/"
+}

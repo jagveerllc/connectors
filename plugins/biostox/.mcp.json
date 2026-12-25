@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "biostox": {
+      "type": "http",
+      "url": "https://app.biostox.ai/mcp"
+    }
+  }
+}

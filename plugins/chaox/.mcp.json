@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chaox": {
+      "type": "http",
+      "url": "https://app.chaox.io/mcp"
+    }
+  }
+}

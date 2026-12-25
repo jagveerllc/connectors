@@ -1,0 +1,25 @@
+{
+  "name": "arxtic",
+  "displayName": "Arxtic",
+  "version": "1.0.0",
+  "description": "Write, edit and review documents in Arxtic, answer questions from them and keep sections current from web pages and feeds.",
+  "author": {
+    "name": "Jagveer Technologies LLC",
+    "email": "info@jagveer.com",
+    "url": "https://jagveer.com"
+  },
+  "homepage": "https://arxtic.ai/",
+  "repository": "https://github.com/jzingh98/connectors",
+  "license": "Apache-2.0",
+  "keywords": [
+    "documents",
+    "editing",
+    "review",
+    "live sections"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://arxtic.ai/integrations/",
+  "supportUrl": "https://arxtic.ai/integrations/#support",
+  "privacyPolicyUrl": "https://arxtic.ai/legal/privacy/",
+  "termsOfServiceUrl": "https://arxtic.ai/legal/terms/"
+}

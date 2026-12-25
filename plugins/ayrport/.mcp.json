@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ayrport": {
+      "type": "http",
+      "url": "https://app.ayrport.com/mcp"
+    }
+  }
+}

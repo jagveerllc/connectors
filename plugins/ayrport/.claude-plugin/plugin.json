@@ -1,0 +1,28 @@
+{
+  "name": "ayrport",
+  "displayName": "Ayrport",
+  "version": "1.0.0",
+  "description": "Make games, stories, poems, graphics and music with Claude, save them on Ayrport as private drafts and publish them when you say so.",
+  "author": {
+    "name": "Jagveer Technologies LLC",
+    "email": "info@jagveer.com",
+    "url": "https://jagveer.com"
+  },
+  "homepage": "https://ayrport.com/",
+  "repository": "https://github.com/jzingh98/connectors",
+  "license": "Apache-2.0",
+  "keywords": [
+    "browser games",
+    "web games",
+    "interactive stories",
+    "poems",
+    "graphics",
+    "music",
+    "publishing"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://ayrport.com/integrations/",
+  "supportUrl": "https://ayrport.com/integrations/#support",
+  "privacyPolicyUrl": "https://ayrport.com/legal/privacy/",
+  "termsOfServiceUrl": "https://ayrport.com/legal/terms/"
+}

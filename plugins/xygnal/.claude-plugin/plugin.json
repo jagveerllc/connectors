@@ -1,0 +1,27 @@
+{
+  "name": "xygnal",
+  "displayName": "Xygnal",
+  "version": "1.0.0",
+  "description": "Find communities, events and conversations where your product could help, draft the outreach and review what came of it in Xygnal.",
+  "author": {
+    "name": "Jagveer Technologies LLC",
+    "email": "info@jagveer.com",
+    "url": "https://jagveer.com"
+  },
+  "homepage": "https://xygnal.ai/",
+  "repository": "https://github.com/jzingh98/connectors",
+  "license": "Apache-2.0",
+  "keywords": [
+    "distribution",
+    "growth",
+    "communities",
+    "events",
+    "outreach",
+    "campaigns"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://xygnal.ai/integrations/",
+  "supportUrl": "https://xygnal.ai/integrations/#support",
+  "privacyPolicyUrl": "https://xygnal.ai/legal/privacy/",
+  "termsOfServiceUrl": "https://xygnal.ai/legal/terms/"
+}

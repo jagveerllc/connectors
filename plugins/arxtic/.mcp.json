@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "arxtic": {
+      "type": "http",
+      "url": "https://app.arxtic.ai/mcp"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "caxadia",
+  "displayName": "Caxadia",
+  "version": "1.0.0",
+  "description": "Catch up on Caxadia, the social network, write posts and replies, and draft articles.",
+  "author": {
+    "name": "Jagveer Technologies LLC",
+    "email": "info@jagveer.com",
+    "url": "https://jagveer.com"
+  },
+  "homepage": "https://caxadia.com/",
+  "repository": "https://github.com/jzingh98/connectors",
+  "license": "Apache-2.0",
+  "keywords": [
+    "social network",
+    "communities",
+    "threads",
+    "notifications",
+    "articles"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://caxadia.com/integrations/",
+  "supportUrl": "https://caxadia.com/integrations/#support",
+  "privacyPolicyUrl": "https://caxadia.com/legal/privacy/",
+  "termsOfServiceUrl": "https://caxadia.com/legal/terms/"
+}
