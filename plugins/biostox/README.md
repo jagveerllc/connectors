@@ -25,7 +25,7 @@ Claude uses them by itself when they fit.
 
 ## What it connects to
 
-The plugin connects to one server, Biostox's own: `https://app.biostox.ai/mcp`. You sign in with a Jagveer account, which is free
+The plugin connects to one server, Biostox's own, at `app.biostox.ai`. You sign in with a Jagveer account, which is free
 to create, choose one workspace and select what Claude may do there:
 
 | Permission | What it is for |
@@ -37,25 +37,19 @@ to create, choose one workspace and select what Claude may do there:
 A connection lasts up to 30 days. You can end it at any time under
 [Connected apps](https://account.jagveer.com/account/connections) in your account.
 
-What Claude reads and writes through the connection goes between Claude and Biostox, and nowhere else. The plugin has no hooks,
-runs no programs of its own and collects nothing.
+What Claude reads and writes through the connection goes between Claude and Biostox, and nowhere else. The plugin itself
+runs nothing on your computer and collects nothing.
 
 ## Set it up
 
-- **In Claude:** add the plugin, open its page and connect Biostox under Connectors.
-- **In Claude Code:** install it with the line below, run `/mcp`, choose `biostox` and sign in.
-
-```text
-/plugin install biostox --marketplace jzingh98/connectors
-```
-
-To add a permission later, connect again and select it.
+Add the plugin in Claude, open its page and connect Biostox under Connectors. To add a permission later, connect again and
+select it.
 
 ## Good to know
 
 - For research only. It is not medical advice and not investment advice.
 - The records come from public registries and filings and can be late or incomplete. Check the linked source before you
-  rely on one.
+  rely on one. For trials, that is [ClinicalTrials.gov](https://clinicaltrials.gov/).
 - Licensed market prices stay in the Biostox app.
 
 ## Help

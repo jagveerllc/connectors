@@ -14,7 +14,7 @@ they can reconnect Ayrport and select it. Saving always makes a private draft. I
 
 ## Build for the frame
 
-**Works:** inline or bundled scripts and styles, canvas, WebGL, WebAssembly on one thread, Web Workers, audio,
+**Works:** inline or bundled JavaScript and CSS, canvas, WebGL, WebAssembly on one thread, Web Workers, audio,
 fullscreen, pointer lock, gamepads.
 
 **Doesn't work:**
@@ -22,7 +22,7 @@ fullscreen, pointer lock, gamepads.
 - Anything from another site: CDNs, web fonts, analytics, your own server. Put it in the build and load it by a relative
   path (`assets/ship.png`, not `/assets/ship.png`).
 - `eval`, `new Function`, service workers, `SharedArrayBuffer` and threaded WebAssembly.
-- `alert`, `confirm`, `prompt`, popups, form submission, downloads, camera, microphone, location.
+- `alert`, `confirm`, `prompt`, popups, form submission, saving files to the device, camera, microphone, location.
 
 **Behaves differently:**
 
@@ -45,14 +45,12 @@ pass its `titleId`. Its listing then stays as it is. Without `titleId` you make 
   with `title`, `description` and `files`. `index.html` is at the root. One file that holds everything is the safest
   choice in a chat.
 - **Larger, or with images, audio or WebAssembly**: it goes in as a ZIP with `index.html` at its root. Call
-  `ayrport_save_game` without `files`. The answer has `upload.page`, a link where the person adds the file, and
-  `upload.command`, which sends the file from a shell. With a shell, build the ZIP and run the command yourself. If the
-  shell can't reach Ayrport, give the person the ZIP and the link. The link works for an hour, and whoever has it can add
-  the file, so show it only to the person.
+  `ayrport_save_game` without `files`. In the answer, `upload` has a `page`, a link where the person adds the ZIP. It works
+  for an hour, and whoever has it can add the file, so show it only to the person. If you can work with files, make the
+  ZIP for them.
 
 For an engine's export, turn off threads and turn off compression in the engine: Ayrport compresses releases itself. The
-engine guide at https://ayrport.com/docs/engines/ has the settings for Unity, Godot, Phaser, Defold, Construct and
-GameMaker.
+engine guide in Ayrport's documentation has the settings for Unity, Godot, Phaser, Defold, Construct and GameMaker.
 
 Then call `ayrport_upload_status` with the `titleId` and `uploadId` every few seconds until it says `Ready` or `Failed`:
 
@@ -66,52 +64,32 @@ If saving fails with an error that names a `titleId`, the title exists. Save aga
 
 ## Keep progress
 
-Ayrport's SDK saves progress to the player's account, or in the browser for guests. It is the file
-[ayrport.v2.js](ayrport.v2.js) next to this skill. Copy it into the build beside `index.html` and send a ZIP. Without a
-shell you can send it as one of the `files`, but it is long. If you leave saves out, say so.
+Ayrport's game SDK, the file `ayrport.v2.js`, saves progress to the player's account, or in the browser for guests. It
+isn't part of this skill, and only the person can add it. Don't hold the game back for it: save the first version without
+the SDK, say that progress lasts only for the session, and offer to add saves.
 
-```html
-<script src="ayrport.v2.js"></script>
-<script>
-  const slot = 'autosave';
-  let revision = null, canSave = false, queue = Promise.resolve();
-  async function loadProgress() {
-    const can = await Ayrport.capabilities();
-    if (!can.canSave && !can.canAutosaveLocally) return null;
-    const saved = await Ayrport.saves.load({ slot });
-    revision = saved?.revision ?? null;
-    canSave = true;
-    return saved?.data ?? null;
-  }
-  const send = async data => {
-    const saved = await Ayrport.saves.save({ slot, data, expectedRevision: revision, requestKey: crypto.randomUUID() });
-    revision = saved.revision;
-  };
-  // merge(mine, theirs) says what to keep when another phone or tab has saved meanwhile.
-  function saveProgress(data, merge) {
-    queue = queue.then(async () => {
-      if (!canSave) return;
-      try { await send(data); } catch (error) {
-        if (error.code !== 'conflict') throw error;
-        await send(merge(data, await loadProgress()));
-      }
-    }).catch(error => console.warn('Not saved', error));
-    return queue;
-  }
-</script>
-```
+To add them, look for `ayrport.v2.js` in the files that you were given. If it isn't there, ask the person to get it: in
+Ayrport, under Creator studio, "Tools for building", "Game SDK". They put it in the project's folder or attach it here.
+Don't write a file of that name yourself, because a copy from memory loses saves. Put theirs beside `index.html`,
+unchanged, load it before the game's own code, and send the build as a ZIP: the file is long for `files`.
 
-For a best score, the merge keeps the higher one. Where both versions hold something that can't be merged, ask the
-player.
+It defines `Ayrport` on the page. These calls answer promises:
 
-```js
-saveProgress({ best }, (mine, theirs) => ({ best: Math.max(mine.best, theirs?.best ?? 0) }));
-```
+1. **At the start,** ask `Ayrport.capabilities()`. If neither `canSave` nor `canAutosaveLocally` is true, play without
+   saves. Do the same if `Ayrport` isn't there or a call fails: a page opened outside Ayrport has no saves.
+2. **Load once** with `Ayrport.saves.load({ slot: 'autosave' })`. The answer is null on a first play, and otherwise has
+   `data` and `revision`. Check `data` before you use it, and keep `revision`.
+3. **Save** at checkpoints and when the page loses focus. The `save` call of `Ayrport.saves` takes `slot`, `data`,
+   `expectedRevision` (the `revision` you keep, or null when nothing was saved yet) and `requestKey` (a new
+   `crypto.randomUUID()` for each save). The answer has the next `revision`, so keep that one. Send one save at a time and
+   let the next wait for its answer.
+4. **When a save fails with the `code` `conflict`,** another phone or tab has saved meanwhile. Load again, merge the two
+   and save once more with the new `revision` and a new key. For a best score, the merge keeps the higher one. Where both
+   hold something that can't be merged, ask the player. Never drop the other version silently.
 
-Load once at the start and check what came back before you use it. Save at checkpoints and when the page loses focus.
-Catch errors from loading too, so that the game still plays without saves: a page opened outside Ayrport has none, and
-you can only test them in the preview. Call `Ayrport.game.ready()` when the first screen can be played. Leaderboards,
-achievements and rooms are described at https://ayrport.com/docs/game-services/.
+You can test saves only in the preview. The SDK also has a `game` part, whose `ready()` tells Ayrport that the first
+screen can be played, and leaderboards, achievements and rooms. Ayrport's documentation describes them under "Game
+services SDK".
 
 ## Finish the listing
 

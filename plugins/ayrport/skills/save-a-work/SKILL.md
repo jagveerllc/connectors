@@ -57,18 +57,16 @@ One title holds 1 to 8 pictures. Each needs `altText` that says what is in it, f
 
 - **Files** (PNG, JPEG or WebP, at least 320 by 180 pixels, up to 16 MiB): describe each picture and leave `svg` out. The
   answer has a link for the files.
-- **Drawings** as SVG: complete, with `xmlns="http://www.w3.org/2000/svg"` and a `viewBox`. Use `path`, `rect`, `circle`,
+- **Drawings** as SVG: complete, with the `xmlns` of SVG and a `viewBox`. Use `path`, `rect`, `circle`,
   `ellipse`, `line`, `polygon`, `polyline`, `g`, linear and radial gradients in `defs`, `animate` and `animateTransform`.
   Colors are hex or named, set as attributes (`fill="#13284a"`). Refused are `rgb()`, `style`, `class`, text, filters,
-  masks, clip paths, `<use>`, `<image>`, scripts and links. Draw lettering as paths.
+  masks, clip paths, `<use>`, `<image>`, code and links. Draw lettering as paths.
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#13284a"/>
+<svg xmlns="…" viewBox="0 0 120 80"><rect width="120" height="80" fill="#13284a"/>
 <circle cx="60" cy="45" r="16" fill="#ffe7b3"><animate attributeName="cy" values="45;25;45" dur="12s"
 repeatCount="indefinite"/></circle></svg>
 ```
-
-`allowDownload` lets people download the pictures. Turn it on only when they ask.
 
 ## Track: `ayrport_save_track`
 
@@ -78,11 +76,9 @@ and `sampleSeconds` (5 to 30) the part that people hear while they browse.
 
 ## Files you can't hand over
 
-Pictures, recordings and builds usually can't go through the tool call. Then the status is `Waiting`, and the answer has:
-
-- `upload.page`: give this link to the person. They add the files there without signing in, within an hour.
-- `upload.command`: if you have the files and a shell, run it once for each file. The number at the end of its address is
-  the file's `index` in `missingFiles`.
+Pictures, recordings and builds usually can't go through the tool call. Then the status is `Waiting`, and the answer has an
+`upload` with a `page`: give this link to the person. They add the files there without signing in, within an hour.
+`missingFiles` lists what is still to come.
 
 Whoever has the link can add the files, so show it only to the person. Don't tell them that the work is saved before the
 status says `Ready`.

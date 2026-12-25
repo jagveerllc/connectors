@@ -23,7 +23,7 @@ Claude uses them by itself when they fit.
 
 ## What it connects to
 
-The plugin connects to one server, Chaox's own: `https://app.chaox.io/mcp`. You sign in with a Jagveer account, which is free
+The plugin connects to one server, Chaox's own, at `app.chaox.io`. You sign in with a Jagveer account, which is free
 to create, choose one workspace and select what Claude may do there:
 
 | Permission | What it is for |
@@ -36,25 +36,19 @@ to create, choose one workspace and select what Claude may do there:
 A connection lasts up to 30 days. You can end it at any time under
 [Connected apps](https://account.jagveer.com/account/connections) in your account.
 
-What Claude reads and writes through the connection goes between Claude and Chaox, and nowhere else. The plugin has no hooks,
-runs no programs of its own and collects nothing.
+What Claude reads and writes through the connection goes between Claude and Chaox, and nowhere else. The plugin itself
+runs nothing on your computer and collects nothing.
 
 ## Set it up
 
-- **In Claude:** add the plugin, open its page and connect Chaox under Connectors.
-- **In Claude Code:** install it with the line below, run `/mcp`, choose `chaox` and sign in.
-
-```text
-/plugin install chaox --marketplace jzingh98/connectors
-```
-
-To add a permission later, connect again and select it.
+Add the plugin in Claude, open its page and connect Chaox under Connectors. To add a permission later, connect again and
+select it.
 
 ## Good to know
 
 - Runs on the server count toward your workspace's usage, and each needs your approval in Chaox.
-- If the `chaox` command is installed on your computer, Claude can use it to check a program before it saves it. The
-  plugin doesn't install it. The [walkthrough](https://chaox.io/docs/model-walkthrough/) shows how.
+- Chaox saves a program without running it. Press **Check** in Chaox to test a new one. The
+  [walkthrough](https://chaox.io/docs/model-walkthrough/) shows how to build and test one step by step.
 - Claude can't publish simulations or add data files. You do that in Chaox.
 
 ## Help

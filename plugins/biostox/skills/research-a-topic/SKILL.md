@@ -5,9 +5,9 @@ description: Research a drug, disease, target, technology or research field in B
 
 # Research a topic in Biostox
 
-Biostox holds public records: studies from ClinicalTrials.gov, FDA approvals and dates, SEC filings, NIH and NSF awards,
-preprints, papers and news. The value of an answer is that each statement leads to its record. Give the link with it, and
-keep what you know from elsewhere apart from what the records show.
+Biostox holds public records: studies from the US registry of clinical trials, FDA approvals and dates, SEC filings, NIH
+and NSF awards, preprints, papers and news. The value of an answer is that each statement leads to its record. Give the
+link with it, and keep what you know from elsewhere apart from what the records show.
 
 These tools belong to the Biostox connector. If they are missing, ask the person to connect Biostox. Reading is part of
 every connection.

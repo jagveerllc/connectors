@@ -25,7 +25,7 @@ template needs both permissions.
 
 ```json
 {"projectId": "…", "title": "Acme battlecard", "templateKey": "battlecard", "timezone": "America/New_York",
- "inputs": {"pricingPage": {"config": {"url": "https://example.com/pricing"}}}}
+ "inputs": {"pricingPage": {"config": {"url": "…"}}}}
 ```
 
 For an existing document, or when no template fits, build it in three steps.
@@ -34,7 +34,7 @@ For an existing document, or when no template fits, build it in three steps.
 addresses, so give a new one a name that says what it is. `add_source` takes a web page (`WebPage` with `config.url`, and
 `config.selector` for one part of the page) or a feed (`Rss` with `config.feedUrl`). For news or a blog, a feed works
 better than the page. Its address is often in the page's HTML (`application/rss+xml`) or ends in `/feed` or `/rss.xml`.
-If you can't find it, use the page. Only public addresses work. Never put a password, a token or a private link into one.
+If you can't find it, use the page. Only public addresses work. Never use one that holds something private.
 Choose `checkInterval` by how often the page really changes. `Daily` is a good start.
 
 **2. The section.** Call `create_live_section`:

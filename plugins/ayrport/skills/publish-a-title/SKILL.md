@@ -59,7 +59,7 @@ meanwhile, read it again, see what changed and then retry. Someone else may be e
 ## Statistics
 
 `ayrport_stats` covers the last 1 to 30 days (`days`): plays, players, time, where they came from, devices, load times
-and script errors. `allTimePlays` counts all plays since the start. One player can play many times, and there is no
+and errors in the game. `allTimePlays` counts all plays since the start. One player can play many times, and there is no
 all-time number of players. Previews don't count, so a draft has none. Lead with what they can act on: errors, slow
 loading, a version that people leave. With a handful of plays, say that it is too early to tell.
 

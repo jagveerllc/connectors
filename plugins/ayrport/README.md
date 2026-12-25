@@ -24,7 +24,7 @@ Claude uses them by itself when they fit.
 
 ## What it connects to
 
-The plugin connects to one server, Ayrport's own: `https://app.ayrport.com/mcp`. You sign in with a Jagveer account, which is free
+The plugin connects to one server, Ayrport's own, at `app.ayrport.com`. You sign in with a Jagveer account, which is free
 to create, choose one workspace and select what Claude may do there:
 
 | Permission | What it is for |
@@ -36,28 +36,23 @@ to create, choose one workspace and select what Claude may do there:
 A connection lasts up to 30 days. You can end it at any time under
 [Connected apps](https://account.jagveer.com/account/connections) in your account.
 
-What Claude reads and writes through the connection goes between Claude and Ayrport, and nowhere else. The plugin has no hooks,
-runs no programs of its own and collects nothing.
+What Claude reads and writes through the connection goes between Claude and Ayrport, and nowhere else. The plugin itself
+runs nothing on your computer and collects nothing.
 
 ## Set it up
 
-- **In Claude:** add the plugin, open its page and connect Ayrport under Connectors.
-- **In Claude Code:** install it with the line below, run `/mcp`, choose `ayrport` and sign in.
-
-```text
-/plugin install ayrport --marketplace jzingh98/connectors
-```
-
-To add a permission later, connect again and select it.
+Add the plugin in Claude, open its page and connect Ayrport under Connectors. To add a permission later, connect again and
+select it.
 
 ## Good to know
 
 - Everything starts as a private draft. Claude publishes only when you ask, and only to the audience you name.
 - To save works you need an editor role in the workspace, and uploads count toward its storage.
-- The plugin holds a copy of Ayrport's game SDK (`skills/make-a-game/ayrport.v2.js`, Apache-2.0). Claude copies it into
-  a game that keeps progress. It runs in that game, not on your computer.
-- For files that a chat can't pass on, Ayrport gives a link that works for an hour. You add the file there, or Claude
-  sends it to Ayrport with `curl` where it has a shell.
+- A game that keeps progress needs Ayrport's [game SDK](https://ayrport.com/docs/game-services/), one file that you get
+  in Ayrport's Creator studio, under "Tools for building". Give it to Claude, and it goes into the game. Without it, progress
+  lasts until the game is closed.
+- For files that a chat can't pass on, Ayrport gives a link that works for an hour, and you add the file there.
+- The [engine guide](https://ayrport.com/docs/engines/) has the export settings for Unity, Godot and others.
 
 ## Help
 

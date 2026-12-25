@@ -39,7 +39,8 @@ The apps themselves aren't in this repository.
 
 - A skill names the server's tools, their arguments and the permissions as the app shows them. When one of these changes in the
   app, change the skill too.
-- `plugins/ayrport/skills/make-a-game/ayrport.v2.js` is a copy of <https://app.ayrport.com/sdk/ayrport.v2.js>. Don't edit it here.
+- A plugin holds only Markdown, JSON and its icon, and its text has no install steps, shell commands or names of settings files:
+  Claude's directory refuses those. Links go into the plugin's README, not into a skill.
 - Check with `claude plugin validate --strict plugins/<app>`, and try the plugin with `claude --plugin-dir plugins/<app>`.
 - Raise `version` in `plugin.json` with every change, or people who have the plugin don't get it.
 
