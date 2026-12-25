@@ -20,7 +20,7 @@ fullscreen, pointer lock, gamepads.
 **Doesn't work:**
 
 - Anything from another site: CDNs, web fonts, analytics, your own server. Put it in the build and load it by a relative
-  path (`assets/ship.png`, not `/assets/ship.png`).
+  path: `assets/level.json` works, `/assets/level.json` doesn't.
 - `eval`, `new Function`, service workers, `SharedArrayBuffer` and threaded WebAssembly.
 - `alert`, `confirm`, `prompt`, popups, form submission, saving files to the device, camera, microphone, location.
 

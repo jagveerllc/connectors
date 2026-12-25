@@ -55,12 +55,12 @@ don't stand alone.
 
 One title holds 1 to 8 pictures. Each needs `altText` that says what is in it, for people who can't see it.
 
-- **Files** (PNG, JPEG or WebP, at least 320 by 180 pixels, up to 16 MiB): describe each picture and leave `svg` out. The
-  answer has a link for the files.
+- **Files**, such as photos and paintings: describe each picture and leave `svg` out. The answer has a link for the files,
+  and the tool says which formats and sizes it takes.
 - **Drawings** as SVG: complete, with the `xmlns` of SVG and a `viewBox`. Use `path`, `rect`, `circle`,
   `ellipse`, `line`, `polygon`, `polyline`, `g`, linear and radial gradients in `defs`, `animate` and `animateTransform`.
   Colors are hex or named, set as attributes (`fill="#13284a"`). Refused are `rgb()`, `style`, `class`, text, filters,
-  masks, clip paths, `<use>`, `<image>`, code and links. Draw lettering as paths.
+  masks, clip paths, `use`, embedded pictures, code and links. Draw lettering as paths.
 
 ```xml
 <svg xmlns="…" viewBox="0 0 120 80"><rect width="120" height="80" fill="#13284a"/>
@@ -70,8 +70,8 @@ repeatCount="indefinite"/></circle></svg>
 
 ## Track: `ayrport_save_track`
 
-The recording is an MP3 or WAV of up to 15 minutes and 96 MB. The cover is a PNG, JPEG or WebP and needs `coverAltText`.
-An SVG can't be a cover. Leave `coverAltText` out for a track without one. Add `lyrics`, and with `sampleStartSeconds`
+The recording is an MP3 or WAV of up to 15 minutes and 96 MB. The cover is a picture file and needs `coverAltText`.
+A drawing in SVG can't be a cover. Leave `coverAltText` out for a track without one. Add `lyrics`, and with `sampleStartSeconds`
 and `sampleSeconds` (5 to 30) the part that people hear while they browse.
 
 ## Files you can't hand over
