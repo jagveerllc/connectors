@@ -48,9 +48,8 @@ select it.
 
 - Everything starts as a private draft. Claude publishes only when you ask, and only to the audience you name.
 - To save works you need an editor role in the workspace, and uploads count toward its storage.
-- A game that keeps progress needs Ayrport's [game SDK](https://ayrport.com/docs/game-services/), one file that you get
-  in Ayrport's Creator studio, under "Tools for building". Give it to Claude, and it goes into the game. Without it, progress
-  lasts until the game is closed.
+- To save progress, ask Claude to use the [game SDK](https://ayrport.com/docs/game-services/).
+  Ayrport supplies the file automatically when the game's page references it. A bundled copy takes precedence.
 - For files that a chat can't pass on, Ayrport gives a link that works for an hour, and you add the file there.
 - The [engine guide](https://ayrport.com/docs/engines/) has the export settings for Unity, Godot and others.
 

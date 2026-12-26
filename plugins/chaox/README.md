@@ -47,7 +47,8 @@ select it.
 ## Good to know
 
 - Runs on the server count toward your workspace's usage, and each needs your approval in Chaox.
-- Chaox saves a program without running it. Press **Check** in Chaox to test a new one. The
+- Chaox checks code when it saves a simulation. Claude can help you fix reported problems. Press **Check** in Chaox
+  to try the program before committing to a run. The
   [walkthrough](https://chaox.io/docs/model-walkthrough/) shows how to build and test one step by step.
 - Claude can't publish simulations or add data files. You do that in Chaox.
 

@@ -49,3 +49,6 @@ Questions and problems: info@jagveer.com.
 ## License
 
 [Apache License 2.0](LICENSE). The names and logos of the apps are trademarks of Jagveer Technologies LLC.
+
+Run `python3 -I scripts/validate.py` to check the inventory locally. Pass the full base commit ID to check version bumps too.
+For an icon change, copy the app's 180 × 180 `apple-touch-icon.png` from the shared brand files in Jagveer packages.

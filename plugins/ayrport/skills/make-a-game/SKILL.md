@@ -64,14 +64,9 @@ If saving fails with an error that names a `titleId`, the title exists. Save aga
 
 ## Keep progress
 
-Ayrport's game SDK, the file `ayrport.v2.js`, saves progress to the player's account, or in the browser for guests. It
-isn't part of this skill, and only the person can add it. Don't hold the game back for it: save the first version without
-the SDK, say that progress lasts only for the session, and offer to add saves.
-
-To add them, look for `ayrport.v2.js` in the files that you were given. If it isn't there, ask the person to get it: in
-Ayrport, under Creator studio, "Tools for building", "Game SDK". They put it in the project's folder or attach it here.
-Don't write a file of that name yourself, because a copy from memory loses saves. Put theirs beside `index.html`,
-unchanged, load it before the game's own code, and send the build as a ZIP: the file is long for `files`.
+To keep progress, load `<script src="ayrport.v2.js"></script>` near the top of `index.html`, before the game's scripts.
+Ayrport supplies the SDK when it sees that reference and the file is missing. If the project already includes the SDK,
+Ayrport keeps that copy. A small text game can still use `files`. Test saves in the preview.
 
 It defines `Ayrport` on the page. These calls answer promises:
 

@@ -40,14 +40,13 @@ The rules that break programs most often:
 Make the result checkable:
 
 - Emit a metric for the number that answers the question, with its `unit`.
-- Return that number from `summary(sim)`, together with the parameters that people will vary. A run's results over this
-  connection don't say which parameter values it had, and this way they do:
-  `return {"tellers": sim.params.tellers, "mean_wait": ...}`.
+- Return that number from `summary(sim)`. Chaox includes the run's settings in `params`, so the summary can focus on results.
 - Where theory or common sense gives an expected value (a queue formula, a conserved total), put it in the summary too.
 
 ## 4. Check it before you save
 
-**Chaox saves code without running it, and a broken program is saved as it is.** So check it yourself:
+Chaox checks the code without running it. A saved program may still have problems. Inspect `problems` in the save
+response and correct them with `update_simulation` before proposing a run.
 
 - Read the program once more against `get_guide` with `topic: "mistakes"`.
 - If you can run Python, compile the file and test the logic of the model on its own, without `chaox`. If the person's
