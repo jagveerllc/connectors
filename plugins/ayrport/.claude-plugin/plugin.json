@@ -1,7 +1,7 @@
 {
   "name": "ayrport",
   "displayName": "Ayrport",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Make games, stories, poems, graphics and music with Claude, save them on Ayrport as private drafts and publish them when you say so.",
   "author": {
     "name": "Jagveer Technologies LLC",
@@ -9,7 +9,7 @@
     "url": "https://jagveer.com"
   },
   "homepage": "https://ayrport.com/",
-  "repository": "https://github.com/jzingh98/connectors",
+  "repository": "https://github.com/jagveerllc/connectors",
   "license": "Apache-2.0",
   "keywords": [
     "browser games",

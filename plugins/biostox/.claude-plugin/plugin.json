@@ -1,7 +1,7 @@
 {
   "name": "biostox",
   "displayName": "Biostox",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Research drugs, trials and biotech companies in Biostox, with a source for every claim, and follow what changes.",
   "author": {
     "name": "Jagveer Technologies LLC",
@@ -9,7 +9,7 @@
     "url": "https://jagveer.com"
   },
   "homepage": "https://biostox.ai/",
-  "repository": "https://github.com/jzingh98/connectors",
+  "repository": "https://github.com/jagveerllc/connectors",
   "license": "Apache-2.0",
   "keywords": [
     "biotech",

@@ -56,6 +56,11 @@ permission, and they can reconnect Ayrport and select it.
 Every change needs the current `stateToken`, and each answer has the next one. If a call says that the title changed
 meanwhile, read it again, see what changed and then retry. Someone else may be editing.
 
+## Find a public game
+
+`ayrport_catalog` searches the public games by words and labels, and `ayrport_play` shows how to play one and opens its
+player. Use them when someone looks for a game, or to see how others describe a game like theirs. No game runs in the chat.
+
 ## Statistics
 
 `ayrport_stats` covers the last 1 to 30 days (`days`): plays, players, time, where they came from, devices, load times

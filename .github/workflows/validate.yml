@@ -1,10 +1,14 @@
 name: Validate Claude plugins
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
   plugins:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -12,8 +16,8 @@ jobs:
           persist-credentials: false
       - name: Validate metadata, skills, MCP endpoints and versions
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: python3 -I scripts/validate.py ${BASE:+"$BASE"}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 -I scripts/validate.py "$BASE"
       - name: Scan for secrets
         run: |
           docker run --rm --network=none -v "$PWD:/repo:ro" -w /repo \

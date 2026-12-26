@@ -17,7 +17,7 @@ Claude to use it well.
 In Claude Code, with the app's name:
 
 ```text
-/plugin install arxtic --marketplace jzingh98/connectors
+/plugin install arxtic --marketplace jagveerllc/connectors
 ```
 
 Then run `/mcp`, choose the app and sign in. Each app's README says what it can do, which permissions it asks for and what it
@@ -44,11 +44,14 @@ The apps themselves aren't in this repository.
 - Check with `claude plugin validate --strict plugins/<app>`, and try the plugin with `claude --plugin-dir plugins/<app>`.
 - Raise `version` in `plugin.json` with every change, or people who have the plugin don't get it.
 
+- `python3 -I scripts/validate.py` checks all of them. With the full ID of an earlier commit it also checks that every plugin you
+  changed since then has a higher version.
+- An icon is the app's 180 × 180 `apple-touch-icon.png` from [the shared brand files](https://github.com/jagveerllc/packages/tree/main/shared/brands).
+
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to send a change, and [SECURITY.md](SECURITY.md) how to report a vulnerability.
 Questions and problems: info@jagveer.com.
 
 ## License
 
-[Apache License 2.0](LICENSE). The names and logos of the apps are trademarks of Jagveer Technologies LLC.
-
-Run `python3 -I scripts/validate.py` to check the inventory locally. Pass the full base commit ID to check version bumps too.
-For an icon change, copy the app's 180 × 180 `apple-touch-icon.png` from the shared brand files in Jagveer packages.
+[Apache License 2.0](LICENSE), see [NOTICE](NOTICE). The names and logos of the apps are trademarks of Jagveer Technologies LLC:
+[TRADEMARKS.md](TRADEMARKS.md) says how you may use them.

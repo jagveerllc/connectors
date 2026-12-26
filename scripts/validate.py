@@ -1,4 +1,4 @@
-"""Validate the public plugin inventory offline. Pass the PR base SHA to check version bumps."""
+"""Validate the public plugin inventory offline. Pass the full ID of an earlier commit to check version bumps since then."""
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
@@ -7,23 +7,43 @@ import struct
 import subprocess
 import sys
 
+REPOSITORY = 'https://github.com/jagveerllc/connectors'
+
 root = Path(__file__).resolve().parents[1]
 plugins = root / 'plugins'
 marketplace = json.loads((root / '.claude-plugin/marketplace.json').read_text())
 entries = marketplace['plugins']
-names = {p.name for p in plugins.iterdir()}
+names = {p.name for p in plugins.iterdir() if p.is_dir()}
 if len(names) != len(entries) or names != {item['name'] for item in entries}:
     sys.exit('Marketplace names and plugin directories must match one to one.')
 
 
 def version(number):
-    if not re.fullmatch(r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)', number):
+    if not isinstance(number, str) or not re.fullmatch(r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)', number):
         sys.exit(f'Expected a release version, got {number!r}')
     return tuple(map(int, number.split('.')))
 
 
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=root, text=True)
+
+
+def chunks(png):
+    """The names of a PNG's parts, in order."""
+    at = 8
+    while at + 8 <= len(png):
+        length, name = struct.unpack('>I4s', png[at:at + 8])
+        yield name.decode('latin-1')
+        at += length + 12
+
+
+# A new branch has no commit before it: GitHub says so with zeros.
+base = sys.argv[1] if len(sys.argv) == 2 and set(sys.argv[1]) != {'0'} else None
+if base is not None:
+    if not re.fullmatch('[0-9a-f]{40}', base):
+        sys.exit('Expected a full comparison commit.')
+    if subprocess.run(['git', 'cat-file', '-e', base + '^{commit}'], cwd=root, stderr=subprocess.DEVNULL).returncode:
+        sys.exit(f'{base} is not in this clone. Fetch the whole history, or compare with another commit.')
 
 
 for item in entries:
@@ -44,11 +64,15 @@ for item in entries:
     check({str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file()} == expected, 'unexpected or missing files')
 
     config = json.loads((folder / '.claude-plugin/plugin.json').read_text())
+    missing = {'name', 'version', 'description', 'homepage', 'repository', 'license', 'icon'} - set(config)
+    check(not missing, f'plugin.json lacks {", ".join(sorted(missing))}')
     check(config['name'] == app and config['icon'] == './.claude-plugin/icon.png', 'invalid identity or icon path')
+    check(config['repository'] == REPOSITORY and config['license'] == 'Apache-2.0', 'incorrect repository or license')
     icon = (folder / '.claude-plugin/icon.png').read_bytes()
     check(icon[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', icon[16:24]) == (180, 180), 'expected a 180x180 PNG')
+    check(set(chunks(icon)) <= {'IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND'}, 'the icon holds more than the picture')
     site = urlsplit(config['homepage'])
-    check(site.scheme == 'https' and site.hostname.split('.')[0] == app, 'incorrect homepage')
+    check(site.scheme == 'https' and (site.hostname or '').split('.')[0] == app, 'incorrect homepage')
     mcp = json.loads((folder / '.mcp.json').read_text())
     check(mcp == {'mcpServers': {app: {'type': 'http', 'url': f'https://app.{site.hostname}/mcp'}}}, 'incorrect MCP endpoint')
     for skill in skills:
@@ -58,10 +82,8 @@ for item in entries:
         check(not re.search(r'https?://|^\x60\x60\x60(?:sh|bash)|/plugin install|\.claude/settings', text, re.M), f'{skill} directory rules')
 
     current = version(config['version'])
-    if len(sys.argv) == 2:
-        base = sys.argv[1]
-        check(re.fullmatch('[0-9a-f]{40}', base), 'expected a full comparison commit')
-        if git('diff', '--name-only', base, '--', path) and git('ls-tree', base, '--', path):
-            previous = json.loads(git('show', f'{base}:{path}/.claude-plugin/plugin.json'))
-            check(current > version(previous['version']), 'raise the version for this change')
+    manifest = f'{path}/.claude-plugin/plugin.json'
+    if base and git('diff', '--name-only', base, '--', path) and git('ls-tree', base, '--', manifest):
+        previous = json.loads(git('show', f'{base}:{manifest}'))
+        check(current > version(previous['version']), 'raise the version for this change')
     print(f"{app} {config['version']} · {len(skills)} skills")

@@ -50,7 +50,8 @@ select it.
 - To save works you need an editor role in the workspace, and uploads count toward its storage.
 - To save progress, ask Claude to use the [game SDK](https://ayrport.com/docs/game-services/).
   Ayrport supplies the file automatically when the game's page references it. A bundled copy takes precedence.
-- For files that a chat can't pass on, Ayrport gives a link that works for an hour, and you add the file there.
+- For files that a chat can't pass on, Ayrport gives a link that works for an hour, and you add the file there. It works without
+  signing in, so whoever has the link can add the file: don't pass it on.
 - The [engine guide](https://ayrport.com/docs/engines/) has the export settings for Unity, Godot and others.
 
 ## Help

@@ -39,6 +39,7 @@ MK-3475), so searching by its ID finds what a word search misses.
 | What reads out next? What is late? | `upcoming_readouts`: `list` is Upcoming, Overdue, AwaitingResults, Stopped or FdaDates. `Upcoming` hides studies whose date has just passed, so look at `Overdue` too |
 | Who gets the money? | `research_funding` |
 | What changed this quarter? | `quarter_review` with `quarter`, such as `2026q3` |
+| Where does it happen? | `list_places`: the busiest areas, then the places in one `cell`. A place's key goes into the `place` filter |
 | How active is one area next to another? | `explore_metrics` with a `lens` |
 | What is behind a known program? | `list_programs`, then `get_program` |
 | Which tools, models or datasets exist? | `search_catalog`, then `get_catalog_item` |

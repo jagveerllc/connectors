@@ -16,7 +16,7 @@ and select it.
 
 1. Turn the question into a number: which metric or summary value decides it, and what difference would matter.
 2. Find the simulation with `list_simulations`, and read its parameters with `get_source`: names, limits, defaults, which
-   are `live`. Chaox validates proposed parameter names and values against the model it can read. Fix any reported
+   are `live`. `get_simulation` has its summary without the code. Chaox validates proposed parameter names and values against the model it can read. Fix any reported
    problems before asking for approval. If you cannot inspect the code, ask for the model's parameters.
 3. Look for earlier runs with `list_runs`. The answer may exist already. If the program has never run, ask the person to
    press **Check** in Chaox first, or propose a single run. Otherwise a whole sweep can fail for one mistake.
