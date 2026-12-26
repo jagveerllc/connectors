@@ -26,8 +26,8 @@ suggestions". If a tool is refused, name the permission, and they can reconnect 
 
 For each one, say in this order:
 
-- What would change: quote what the block says today, and give the suggestion's `summary`. You only see the new wording
-  if you wrote it in this chat. Otherwise say so and link the document, and don't guess it.
+- What would change. Compare the current block with each proposed edit's `markdown` from `list_suggestions` and
+  explain the suggestion's `summary`. Link the document if an edit has no proposed text.
 - Who suggested it. `author.kind` is a person, an assistant, or a live section that read a source.
 - What supports it. A citation has a `quote`. `verified: false` means that Arxtic didn't find the quote in the source,
   and `disagrees: true` that the source says something else.

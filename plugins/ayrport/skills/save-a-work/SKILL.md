@@ -18,9 +18,9 @@ they can reconnect Ayrport and select it.
   the save.
 - A new version of something that is already there needs its `titleId` from `ayrport_titles`. Without one you make a
   second title. The words and pictures belong to a version, and the listing stays as it was.
-- `details` holds the byline, the language, up to 12 tags, credits and `process`. Fill in `process` honestly when AI
-  helped ("Written with Claude, edited by the author"). Leave `author` out unless they gave a name: the workspace's
-  public name is used.
+- For a story, pass `author`, `language` and `credits` directly to `ayrport_save_story`. It has no `details` argument.
+- For poems, graphics and tracks, `details` holds the byline, language, up to 12 tags, credits and `process`.
+  Describe AI contributions honestly in `process`. Omit `author` unless the person supplies a name.
 - After saving, a poem is `Ready` at once. For the rest, call `ayrport_upload_status` every few seconds until `Ready` or
   `Failed`. Then give them `previewUrl`. If it failed, fix what `problem` says and save again with the same `titleId`.
 

@@ -16,8 +16,8 @@ and select it.
 
 1. Turn the question into a number: which metric or summary value decides it, and what difference would matter.
 2. Find the simulation with `list_simulations`, and read its parameters with `get_source`: names, limits, defaults, which
-   are `live`. **A wrong name or value is not refused when you propose.** The runs would then fail, or not test what you
-   meant, so copy names exactly and stay inside the limits. If you may not read the code, ask for the names.
+   are `live`. Chaox validates proposed parameter names and values against the model it can read. Fix any reported
+   problems before asking for approval. If you cannot inspect the code, ask for the model's parameters.
 3. Look for earlier runs with `list_runs`. The answer may exist already. If the program has never run, ask the person to
    press **Check** in Chaox first, or propose a single run. Otherwise a whole sweep can fail for one mistake.
 4. Choose the smallest experiment that answers the question:
@@ -52,9 +52,8 @@ and select it.
 ## Propose
 
 The answer has `run_count`, `expires_at` and `review_url`. Tell the person in one short message what will run, how many
-runs that is, and give the link. Say that they approve it there within about 15 minutes. For a sweep, ask them in the
-same message to choose **Open sweep** afterwards and to send you the address of that page, because you need it to find
-the results. If the proposal ended, or the simulation changed since, propose it again.
+runs that is, and give the link. Say that they approve it there within about 15 minutes. After approval, locate the sweep in `list_runs`.
+If the proposal ended, or the simulation changed since, propose it again.
 
 Don't say that something is running. You only know that after they tell you or after you see the run.
 
@@ -62,10 +61,9 @@ Don't say that something is running. You only know that after they tell you or a
 
 - **One run:** after they approve, it is the newest in `list_runs` with the `simulation_id`. `get_run` with
   `wait_seconds` waits for it to end.
-- **A sweep:** its runs are listed only with their `sweep_id`, which is at the end of the address of the sweep's page
-  (`?sweep=<id>`). `list_runs` with `sweep_id` lists the runs, and `compare_runs` puts up to six side by side.
-- Results name the seed and not the parameter values. Match runs to settings by the values in their summary. If the
-  summary doesn't have them, Chaox shows them on the sweep's page. Don't guess from the order.
+- **A sweep:** read `sweeps` in `list_runs` for that simulation. Pass the matching `sweep_id` to `list_runs` to see its
+  runs. Use `compare_runs` for up to six runs at once.
+- Check each run's `params` and seed. The order alone cannot tell you what settings were used.
 
 Answer the question first, then show the numbers with their spread across seeds, and say what the model leaves out. If
 the difference is smaller than the spread, say that the experiment doesn't settle it.

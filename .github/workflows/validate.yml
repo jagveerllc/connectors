@@ -1,0 +1,21 @@
+name: Validate Claude plugins
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate metadata, skills, MCP endpoints and versions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 -I scripts/validate.py ${BASE:+"$BASE"}
+      - name: Scan for secrets
+        run: |
+          docker run --rm --network=none -v "$PWD:/repo:ro" -w /repo \
+            zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact --no-banner .

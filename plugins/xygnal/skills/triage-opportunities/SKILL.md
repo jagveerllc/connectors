@@ -64,10 +64,10 @@ UUID as `idempotencyKey`:
 
 ## Add something they found
 
-Check with `list_opportunities` and `query` that it isn't there yet. `add_signal` takes a `title`, the `url`, the part of
-the page that matters as `text`, and a `deadline` as YYYY-MM-DD. Xygnal doesn't open the address, so the text has to
-carry the evidence. Leave out names, handles and contact details of the people on the page. The answer has no ID. Find
-the new match with `list_opportunities` and its title as `query`.
+Check for duplicates with `list_opportunities` and `query`. After approval, call `add_signal` with the selected
+`productId`, a fresh UUID as `idempotencyKey` and a `title`. Reuse that key only when retrying the same addition.
+Include the public `url`, relevant `text` and a `deadline` (YYYY-MM-DD) if available. Xygnal doesn't open the page.
+Leave out names, handles and contact details. Pass the returned `opportunityId` to `get_opportunity` as `id`.
 
 After qualifying, offer the text and the task for it, with the `plan-outreach` skill.
 

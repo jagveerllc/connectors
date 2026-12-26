@@ -12,8 +12,8 @@ of every connection. Reading code needs the "Read saved simulation code" permiss
 
 ## Find the run
 
-`list_simulations`, then `list_runs` with its `simulation_id`. "My latest run" is the first one. Runs of a sweep appear
-only with their `sweep_id`, which is at the end of the address of the sweep's page in Chaox (`?sweep=<id>`).
+Find the model with `list_simulations`, then call `list_runs` with its `simulation_id`. Read the standalone runs and the
+`sweeps` list. For a sweep, call `list_runs` again with its `sweep_id` to see the individual runs.
 
 Check the status first. `completed` ran to its end. With `time_limit` or `failed`, compare `steps_completed` with `steps`
 in `get_run`, and say up to which step the numbers go. Don't put a partial run next to a full one without saying so.
@@ -40,8 +40,7 @@ in `get_run`, and say up to which step the numbers go. Don't put a partial run n
   that does it. Without the code, say that it is a guess.
 - Two runs with other seeds differ by chance. Before you credit a parameter, check that other seeds show the same, or
   show from the code that it has to be so, such as more work arriving than anyone can serve.
-- A run doesn't list its parameter values. Look in the summary, then work them out from the metrics (never more than 2
-  being served means 2 tellers) and say that you did. Chaox shows them on the run's page.
+- Use the recorded `params` and seed to compare settings. If a value is missing, say so and check `get_run`.
 - A value that a program couldn't compute is missing from the summary and not zero.
 - Check that the numbers can be true: nothing negative that can't be, shares between 0 and 1, totals that add up, a value
   that agrees with theory where there is one. If something is off, say so before you explain it.
