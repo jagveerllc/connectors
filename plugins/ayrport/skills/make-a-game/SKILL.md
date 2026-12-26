@@ -64,9 +64,10 @@ If saving fails with an error that names a `titleId`, the title exists. Save aga
 
 ## Keep progress
 
-To keep progress, load `<script src="ayrport.v2.js"></script>` near the top of `index.html`, before the game's scripts.
-Ayrport supplies the SDK when it sees that reference and the file is missing. If the project already includes the SDK,
-Ayrport keeps that copy. A small text game can still use `files`. Test saves in the preview.
+To keep progress, load Ayrport's game SDK near the top of `index.html`, before the game's own code, as classic JavaScript
+in a tag with `src="ayrport.v2.js"`. Ayrport supplies the SDK when it sees that reference and the file is missing. If the
+project already includes the SDK, Ayrport keeps that copy. A small text game can still use `files`. Test saves in the
+preview.
 
 It defines `Ayrport` on the page. These calls answer promises:
 
