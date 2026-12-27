@@ -1,7 +1,7 @@
 {
   "name": "chaox",
   "displayName": "Chaox",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Write Python simulations for Chaox, plan runs and parameter sweeps that you approve, and explain the recorded results.",
   "author": {
     "name": "Jagveer Technologies LLC",

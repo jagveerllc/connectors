@@ -20,7 +20,10 @@ reconnect Caxadia and select it.
 3. Put the point in the first two sentences, because feeds show only the beginning. Then use short sections with
    headings. A short text needs none. Keep their claims, their examples and their voice. Ask about what is missing in the
    chat, and don't fill the gap or leave a question in the article.
-4. If they asked for the draft in Caxadia, save it and show the text in the same message. Otherwise show it first:
+4. Call `caxadia_context` before you save. It says which workspace this is, and with `canSaveDrafts` whether you may save.
+   In a Team workspace the Team's editors see the draft, and it starts as Team only: say so, and wait for a yes if the
+   text is personal.
+5. If they asked for the draft in Caxadia, save it and show the text in the same message. Otherwise show it first:
    changing it in the chat is easy, and a saved draft can't be changed from here.
 
 ## Format
@@ -40,8 +43,6 @@ draft again after an error.
 
 - It always makes a new draft. If they want a second version, save it as a new one, and tell them which older one they
   can delete.
-- In a Team workspace the Team's editors see the draft, and it starts as Team only. Say so before you save something
-  personal there. `caxadia_context` says which workspace it is, and with `canSaveDrafts` whether you may save.
 
 Give them the draft's link and say what is left: check it, add pictures, choose who can read it, then publish or schedule
 it. You can't publish or schedule an article from here.

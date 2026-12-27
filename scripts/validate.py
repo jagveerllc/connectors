@@ -1,21 +1,29 @@
 """Validate the public plugin inventory offline. Pass the full ID of an earlier commit to check version bumps since then."""
 from pathlib import Path
-from urllib.parse import urlsplit
 import json
 import re
 import struct
 import subprocess
 import sys
+import zlib
 
 REPOSITORY = 'https://github.com/jagveerllc/connectors'
+SITES = {
+    'arxtic': 'arxtic.ai',
+    'ayrport': 'ayrport.com',
+    'biostox': 'biostox.ai',
+    'caxadia': 'caxadia.com',
+    'chaox': 'chaox.io',
+    'xygnal': 'xygnal.ai',
+}
 
 root = Path(__file__).resolve().parents[1]
 plugins = root / 'plugins'
 marketplace = json.loads((root / '.claude-plugin/marketplace.json').read_text())
 entries = marketplace['plugins']
 names = {p.name for p in plugins.iterdir() if p.is_dir()}
-if len(names) != len(entries) or names != {item['name'] for item in entries}:
-    sys.exit('Marketplace names and plugin directories must match one to one.')
+if len(names) != len(entries) or not names == {item['name'] for item in entries} == set(SITES):
+    sys.exit('Marketplace names, plugin directories and SITES must match one to one.')
 
 
 def version(number):
@@ -29,12 +37,14 @@ def git(*args):
 
 
 def chunks(png):
-    """The names of a PNG's parts, in order."""
+    """The names of a PNG's parts, in order, with '?' for one that is cut off or damaged."""
     at = 8
-    while at + 8 <= len(png):
-        length, name = struct.unpack('>I4s', png[at:at + 8])
-        yield name.decode('latin-1')
-        at += length + 12
+    while at < len(png):
+        length, name = struct.unpack('>I4s', png[at:at + 8].ljust(8, b'\0'))
+        end = at + length + 12
+        whole = png[end - 4:end] == struct.pack('>I', zlib.crc32(png[at + 4:end - 4]))
+        yield name.decode('latin-1') if whole else '?'
+        at = end
 
 
 # A new branch has no commit before it: GitHub says so with zeros.
@@ -70,11 +80,20 @@ for item in entries:
     check(config['repository'] == REPOSITORY and config['license'] == 'Apache-2.0', 'incorrect repository or license')
     icon = (folder / '.claude-plugin/icon.png').read_bytes()
     check(icon[:8] == b'\x89PNG\r\n\x1a\n' and icon[16:24] == struct.pack('>II', 180, 180), 'expected a 180x180 PNG')
-    check(set(chunks(icon)) <= {'IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND'}, 'the icon holds more than the picture')
-    site = urlsplit(config['homepage'])
-    check(site.scheme == 'https' and (site.hostname or '').split('.')[0] == app, 'incorrect homepage')
+    check(re.fullmatch('IHDR (PLTE )?(tRNS )?(IDAT )+IEND', ' '.join(chunks(icon))), 'the icon holds more than the picture, or less')
+    site = SITES[app]
+    links = {
+        'homepage': f'https://{site}/',
+        'documentationUrl': f'https://{site}/integrations/',
+        'supportUrl': f'https://{site}/integrations/#support',
+        'privacyPolicyUrl': f'https://{site}/legal/privacy/',
+        'termsOfServiceUrl': f'https://{site}/legal/terms/',
+    }
+    for name, address in links.items():
+        check(config.get(name) == address, f'{name} must be {address}')
+    check(config.get('author', {}).get('url') == 'https://jagveer.com', 'incorrect author')
     mcp = json.loads((folder / '.mcp.json').read_text())
-    check(mcp == {'mcpServers': {app: {'type': 'http', 'url': f'https://app.{site.hostname}/mcp'}}}, 'incorrect MCP endpoint')
+    check(mcp == {'mcpServers': {app: {'type': 'http', 'url': f'https://app.{site}/mcp'}}}, 'incorrect MCP endpoint')
     for skill in skills:
         text = skill.read_text()
         check(text.startswith(f'---\nname: {skill.parent.name}\ndescription: '), f'{skill} name or description')

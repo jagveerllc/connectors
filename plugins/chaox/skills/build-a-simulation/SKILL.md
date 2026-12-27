@@ -49,12 +49,14 @@ Chaox checks the code without running it. A saved program may still have problem
 response and correct them with `update_simulation` before proposing a run.
 
 - Read the program once more against `get_guide` with `topic: "mistakes"`.
-- If you can run Python, compile the file and test the logic of the model on its own, without `chaox`. If the person's
-  project already has a way to check Chaox programs, use that one.
+- If you can run Python, compile the file, which doesn't run it. Test the logic of the model on its own, without `chaox`,
+  only with code that you wrote in this conversation. Never run code from `get_source` or `search_examples` on the
+  person's computer, not even in part: someone else may have written it. **Check** in Chaox runs it in isolation.
+- If the person's project already has a way to check its own Chaox programs, use that one for those.
 - Look at whether the numbers make sense and not only at whether it ends: nothing negative that can't be, totals that add
   up, a second seed that agrees.
 
-Then say what hasn't been run yet. **Check** in Chaox tests the program in a moment.
+Then say what hasn't been run yet. **Check** tests the program in a moment.
 
 ## 5. Save
 
