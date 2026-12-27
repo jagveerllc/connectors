@@ -69,7 +69,7 @@ for item in entries:
     check(config['name'] == app and config['icon'] == './.claude-plugin/icon.png', 'invalid identity or icon path')
     check(config['repository'] == REPOSITORY and config['license'] == 'Apache-2.0', 'incorrect repository or license')
     icon = (folder / '.claude-plugin/icon.png').read_bytes()
-    check(icon[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', icon[16:24]) == (180, 180), 'expected a 180x180 PNG')
+    check(icon[:8] == b'\x89PNG\r\n\x1a\n' and icon[16:24] == struct.pack('>II', 180, 180), 'expected a 180x180 PNG')
     check(set(chunks(icon)) <= {'IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND'}, 'the icon holds more than the picture')
     site = urlsplit(config['homepage'])
     check(site.scheme == 'https' and (site.hostname or '').split('.')[0] == app, 'incorrect homepage')

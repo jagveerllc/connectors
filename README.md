@@ -47,6 +47,7 @@ The apps themselves aren't in this repository.
 - `python3 -I scripts/validate.py` checks all of them. With the full ID of an earlier commit it also checks that every plugin you
   changed since then has a higher version.
 - An icon is the app's 180 × 180 `apple-touch-icon.png` from [the shared brand files](https://github.com/jagveerllc/packages/tree/main/shared/brands).
+  `tools/repos.py sync` in that repository copies the icons and the code of conduct here.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) says how to send a change, and [SECURITY.md](SECURITY.md) how to report a vulnerability.
 Questions and problems: info@jagveer.com.
