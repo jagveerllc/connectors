@@ -14,9 +14,10 @@ permission, and they can reconnect Ayrport and select it.
 
 ## Publish
 
-1. Find the title with `ayrport_titles` and read it with `ayrport_title`. You get its audience, releases, `previewUrl`
+1. Find the title with `ayrport_titles`, by its name in `query`, and read it with `ayrport_title`. You get its audience, releases, `previewUrl`
    and `stateToken`.
-2. Check the listing. A missing description, missing labels or wrong controls are easier to fix before people see them.
+2. Check the listing. A missing description, missing labels, wrong controls or a game without a cover are easier to fix before
+   people see them.
 3. Give the preview link if they haven't seen this version yet. A clear "publish it" after you gave the link is enough.
 4. Ask who may open it, unless they said so:
 
@@ -51,6 +52,11 @@ permission, and they can reconnect Ayrport and select it.
 - For a game, set `controls`, `inputDevices`, `mobileFriendly` and `displayMode` (`wide`, `standard`, `portrait` or
   `fill`) to what it really does. A game that says it works on phones and doesn't is worse than one that says nothing.
 - `suitability` is `general`, or `mature` together with `contentNotes`.
+- `supportUrl` is the person's own page for tips or a shop, and `color` the color of the page. Use only an address that they gave you.
+- The logo, cover and other pictures of a game or story have tools of their own: `ayrport_save_artwork` adds, and
+  `ayrport_edit_artwork` describes, sorts and removes. `ayrport_title` lists them in `artwork`. Remove one only when they ask,
+  because it can't be brought back.
+- `ayrport_edit_scoring` changes a game's scoreboards and achievements.
 - `ayrport_edit_release` changes a release's version and its notes on what is new.
 
 Every change needs the current `stateToken`, and each answer has the next one. If a call says that the title changed

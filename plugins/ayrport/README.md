@@ -9,6 +9,8 @@ progress, and a poem keeps its line breaks.
 - "Make a small puzzle game I can play with one finger and save it on Ayrport."
 - "Save the poem we just wrote on Ayrport and show me the preview."
 - "Write a short interactive story with three endings and put it on Ayrport as a private draft."
+- "Draw a cover for my game and add these two screenshots."
+- "Make the boat in my game faster, and add a scoreboard for the best time."
 - "How many people played my game this month?"
 - "Publish it for people with the link."
 
@@ -18,7 +20,7 @@ Claude uses them by itself when they fit.
 
 | Skill | What it does |
 | --- | --- |
-| `make-a-game` | Makes games that run in Ayrport's player, and fixes the ones that don't |
+| `make-a-game` | Makes games that run in Ayrport's player, changes them, and gives them a cover, screenshots and scoreboards |
 | `save-a-work` | Saves stories, poems, pictures, drawings and tracks as private drafts |
 | `publish-a-title` | Publishes, updates and takes down titles, edits listings and reads statistics |
 
@@ -30,7 +32,7 @@ to create, choose one workspace and select what Claude may do there:
 | Permission | What it is for |
 | --- | --- |
 | Read the catalog and workspace details | Always. Includes statistics for titles you can edit |
-| Create and edit games, stories, poems, graphics and tracks | To save private drafts and new versions |
+| Create and edit games, stories, poems, graphics and tracks | To save private drafts and new versions, and to read what is in your own titles so that Claude can change them |
 | Publish and unpublish titles | To change what others can see |
 
 A connection lasts up to 30 days. You can end it at any time under

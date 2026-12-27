@@ -18,6 +18,8 @@ they can reconnect Ayrport and select it.
   the save.
 - A new version of something that is already there needs its `titleId` from `ayrport_titles`. Without one you make a
   second title. The words and pictures belong to a version, and the listing stays as it was.
+- To change a work that you don't have in this chat, read it first with `ayrport_read_version`. Change what the person asked for
+  and keep the rest word for word. `details` that you leave out stay as they were.
 - For a story, pass `author`, `language` and `credits` directly to `ayrport_save_story`. It has no `details` argument.
 - For poems, graphics and tracks, `details` holds the byline, language, up to 12 tags, credits and `process`.
   Describe AI contributions honestly in `process`. Omit `author` unless the person supplies a name.
@@ -45,6 +47,12 @@ A story is a list of scenes, each with a `title` and `text`. Paragraphs are sepa
 
 A scene can carry a drawing in `svg`, with `altText`. The rules for drawings below apply to it too.
 
+A new version has the scenes that you send and no others. `ayrport_read_version` gives you the scenes to start from. When it
+gives files instead, the story was made with another tool or has narration. Then the person changes it there.
+
+The story's page has a cover and other pictures of its own. Offer to add them with `ayrport_save_artwork`: the first is the cover, and
+each needs a description. Its byline, language and reading time change with `story` in `ayrport_edit_title`.
+
 ## Poem: `ayrport_save_poem`
 
 `text` is plain text, so spaces and line breaks show exactly as written and Markdown shows as typed characters. `excerpt`
@@ -53,7 +61,8 @@ don't stand alone.
 
 ## Pictures: `ayrport_save_graphic`
 
-One title holds 1 to 8 pictures. Each needs `altText` that says what is in it, for people who can't see it.
+One title holds 1 to 8 pictures. Each needs `altText` that says what is in it, for people who can't see it. A new version has
+the pictures that you send and no others: to keep one, send its `id` from `ayrport_read_version` and its `altText`.
 
 - **Files**, such as photos and paintings: describe each picture and leave `svg` out. The answer has a link for the files,
   and the tool says which formats and sizes it takes.
@@ -73,6 +82,8 @@ repeatCount="indefinite"/></circle></svg>
 The recording is an MP3 or WAV of up to 15 minutes and 96 MB. The cover is a picture file and needs `coverAltText`.
 A drawing in SVG can't be a cover. Leave `coverAltText` out for a track without one. Add `lyrics`, and with `sampleStartSeconds`
 and `sampleSeconds` (5 to 30) the part that people hear while they browse.
+
+To change only the lyrics, the cover or the details of a track, set `keepRecording`. Then nobody has to add the recording again.
 
 ## Files you can't hand over
 
