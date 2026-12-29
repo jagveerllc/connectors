@@ -14,14 +14,19 @@ Claude to use it well.
 
 ## Install
 
-In Claude Code, with the app's name:
+In Claude Code, add the marketplace once, then install the plugin for the app you use. For example, to install Arxtic, run
 
 ```text
-/plugin install arxtic --marketplace jagveerllc/connectors
+/plugin marketplace add jagveerllc/connectors
+/plugin install arxtic@jagveer
+/reload-plugins
 ```
 
-Then run `/mcp`, choose the app and sign in. Each app's README says what it can do, which permissions it asks for and what it
-doesn't do.
+Run `/mcp`, choose the app and sign in. Pick a workspace and review the permissions. You can revoke access in
+**Your account → Connected apps**. Each app's README explains its permissions.
+
+These plugins connect to the hosted apps. If you run your own installation, use
+[your app's MCP address](https://github.com/jagveerllc/accounts/blob/main/docs/connectors.md#client-registration-and-authorization).
 
 ## What is in here
 
