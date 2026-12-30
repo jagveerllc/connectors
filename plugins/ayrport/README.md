@@ -11,7 +11,7 @@ progress, and a poem keeps its line breaks.
 - "Write a short interactive story with three endings and put it on Ayrport as a private draft."
 - "Draw a cover for my game and add these two screenshots."
 - "Make the boat in my game faster, and add a scoreboard for the best time."
-- "How many people played my game this month?"
+- "How many people played my game or heard my song this month?"
 - "Publish it for people with the link."
 
 ## Skills
@@ -49,6 +49,7 @@ select it.
 ## Good to know
 
 - Everything starts as a private draft. Claude publishes only when you ask, and only to the audience you name.
+- Claude can set the price of a draft when you name one. It goes on sale only when you publish it yourself in Ayrport's Creator studio.
 - To save works you need an editor role in the workspace, and uploads count toward its storage.
 - To save progress, ask Claude to use the [game SDK](https://ayrport.com/docs/game-services/).
   Ayrport supplies the file automatically when the game's page references it. A bundled copy takes precedence.

@@ -17,12 +17,13 @@ they can reconnect Ayrport and select it.
 - The words are the person's. Save them as they are, line breaks included, and suggest changes before you save, not in
   the save.
 - A new version of something that is already there needs its `titleId` from `ayrport_titles`. Without one you make a
-  second title. The words and pictures belong to a version, and the listing stays as it was.
+  second title. The words and pictures belong to a version. The byline, the tags, the credits and the rest of the listing belong
+  to the title and stay as they were.
 - To change a work that you don't have in this chat, read it first with `ayrport_read_version`. Change what the person asked for
-  and keep the rest word for word. `details` that you leave out stay as they were.
-- For a story, pass `author`, `language` and `credits` directly to `ayrport_save_story`. It has no `details` argument.
-- For poems, graphics and tracks, `details` holds the byline, language, up to 12 tags, credits and `process`.
-  Describe AI contributions honestly in `process`. Omit `author` unless the person supplies a name.
+  and keep the rest word for word.
+- For a new poem, graphic or track, `details` holds the byline, language, up to 10 tags, credits and `process`. A new story takes
+  `author`, `language` and `credits` directly. On a title that is already there, change them with `details` in `ayrport_edit_title`.
+- Describe AI contributions honestly in `process`. Omit `author` unless the person supplies a name.
 - After saving, a poem is `Ready` at once. For the rest, call `ayrport_upload_status` every few seconds until `Ready` or
   `Failed`. Then give them `previewUrl`. If it failed, fix what `problem` says and save again with the same `titleId`.
 
@@ -51,7 +52,7 @@ A new version has the scenes that you send and no others. `ayrport_read_version`
 gives files instead, the story was made with another tool or has narration. Then the person changes it there.
 
 The story's page has a cover and other pictures of its own. Offer to add them with `ayrport_save_artwork`: the first is the cover, and
-each needs a description. Its byline, language and reading time change with `story` in `ayrport_edit_title`.
+each needs a description. Its byline, language, reading time and how it was made change with `details` in `ayrport_edit_title`.
 
 ## Poem: `ayrport_save_poem`
 
@@ -83,7 +84,7 @@ The recording is an MP3 or WAV of up to 15 minutes and 96 MB. The cover is a pic
 A drawing in SVG can't be a cover. Leave `coverAltText` out for a track without one. Add `lyrics`, and with `sampleStartSeconds`
 and `sampleSeconds` (5 to 30) the part that people hear while they browse.
 
-To change only the lyrics, the cover or the details of a track, set `keepRecording`. Then nobody has to add the recording again.
+To change only the lyrics, the cover or the sample of a track, set `keepRecording`. Then nobody has to add the recording again.
 
 ## Files you can't hand over
 
