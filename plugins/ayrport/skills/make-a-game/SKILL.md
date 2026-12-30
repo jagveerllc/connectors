@@ -8,13 +8,11 @@ description: Make a browser game that runs on Ayrport and save it there as a pri
 Ayrport plays web games in a sandboxed frame on an address of their own. Many games that work in a normal browser tab
 break there for the same few reasons, so build for the frame from the start.
 
-These tools belong to the Ayrport connector. If they are missing, ask the person to connect Ayrport. Saving needs the
-"Create and edit games, stories, poems, graphics and tracks" permission. If a tool is refused, name the permission, and
-they can reconnect Ayrport and select it. Saving always makes a private draft. It never publishes.
+First call `ayrport_context`. Check the workspace, an `artifact.releaseSchema` of 3, `canUploadFiles` and the current tool list. If missing, stop. Ask for no passwords or tokens. To keep a project editable, follow the private Studio flow in the save-a-work skill.
 
 ## Build for the frame
 
-**Works:** inline or bundled JavaScript and CSS, canvas, WebGL, WebAssembly on one thread, Web Workers, audio,
+**Works:** inline or bundled JavaScript and CSS, canvas, WebGL, WebAssembly on one thread, audio,
 fullscreen, pointer lock, gamepads.
 
 **Doesn't work:**
@@ -38,41 +36,11 @@ keyboard is lost on most phones.
 
 ## Save it
 
-First decide between a new title and a new version. If the game is already on Ayrport, find it with `ayrport_titles` and
-pass its `titleId`. Its listing then stays as it is. Without `titleId` you make a second title.
-
-To change a game that you don't have in this chat, read it first with `ayrport_read_version`: it lists the files of the newest
-version and gives you the text of those that fit. Name others in `paths`. A new version replaces every file, so send all of
-them, the unchanged ones too. Pictures, sound and WebAssembly are only listed. A game that has them needs a new ZIP from the
-person.
-
-- **Small and only text** (up to 96 HTML, CSS, JS, MJS, JSON, SVG or TXT files, 1 MiB together): call `ayrport_save_game`
-  with `title`, `description` and `files`. `index.html` is at the root. One file that holds everything is the safest
-  choice in a chat.
-- **Larger, or with images, audio or WebAssembly**: it goes in as a ZIP with `index.html` at its root. Call
-  `ayrport_save_game` without `files`. In the answer, `upload` has a `page`, a link where the person adds the ZIP. It works
-  for an hour, and whoever has it can add the file, so show it only to the person. If you can work with files, make the
-  ZIP for them.
-
-For an engine's export, turn off threads and turn off compression in the engine: Ayrport compresses releases itself. The
-engine guide in Ayrport's documentation has the settings for Unity, Godot, Phaser, Defold, Construct and GameMaker.
-
-Then call `ayrport_upload_status` with the `titleId` and `uploadId` every few seconds until it says `Ready` or `Failed`:
-
-- `Ready`: give the person `previewUrl` and ask them to play it, on a phone too. Only people who can edit the title can
-  open it, signed in. For anyone else it has to be published, for example for people with the link. You can't see the
-  game run on Ayrport, so say what you tested and what you didn't.
-- `Failed`: `problem` says why. Fix that and save again with the same `titleId`.
-- `Waiting`: Ayrport still needs the files in `missingFiles`.
-
-If saving fails with an error that names a `titleId`, the title exists. Save again with that ID.
+Follow the save-a-work skill. For an uploaded build, include a local `index.html` and a schema 3 `ayrport-game.json` with runtime web, action play and category game. Use `ayrport_save_artifact` to submit one inactive version. Poll `ayrport_upload_status`, share its private preview and report what you tested. For updates, verify the title ID, then inspect `ayrport_read_version` for the previous package. Do not reconstruct missing source or binaries from a partial listing.
 
 ## Keep progress
 
-To keep progress, load Ayrport's game SDK near the top of `index.html`, before the game's own code, as classic JavaScript
-in a tag with `src="ayrport.v2.js"`. Ayrport supplies the SDK when it sees that reference and the file is missing. If the
-project already includes the SDK, Ayrport keeps that copy. A small text game can still use `files`. Test saves in the
-preview.
+If the person wants progress, request `progress` in the manifest capabilities and bundle a supported copy of `ayrport.v2.js` alongside `index.html`. Load it before the game code. Ayrport adds no SDK automatically. Private Studio tests have no live player services. Check capabilities on a real player launch.
 
 It defines `Ayrport` on the page. These calls answer promises:
 
@@ -88,7 +56,7 @@ It defines `Ayrport` on the page. These calls answer promises:
    and save once more with the new `revision` and a new key. For a best score, the merge keeps the higher one. Where both
    hold something that can't be merged, ask the player. Never drop the other version silently.
 
-You can test saves only in the preview. The SDK also has a `game` part, whose `ready()` tells Ayrport that the first
+The SDK also has a `game` part, whose `ready()` tells Ayrport that the first
 screen can be played, and leaderboards, achievements and rooms. Ayrport's documentation describes them under "Game
 services SDK".
 

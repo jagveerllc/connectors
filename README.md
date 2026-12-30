@@ -6,7 +6,7 @@ Claude to use it well.
 | Plugin | What it does |
 | --- | --- |
 | [Arxtic](plugins/arxtic/README.md) | Write, edit and review documents in Arxtic, answer questions from them and keep sections current from web pages and feeds. |
-| [Ayrport](plugins/ayrport/README.md) | Make games, stories, poems, graphics and music with Claude, save them on Ayrport as private drafts and publish them when you say so. |
+| [Ayrport](plugins/ayrport/README.md) | Create multimedia projects in Ayrport Studio, save private browser releases and publish a reviewed version when asked. |
 | [Biostox](plugins/biostox/README.md) | Research drugs, trials and biotech companies in Biostox, with a source for every claim, and follow what changes. |
 | [Caxadia](plugins/caxadia/README.md) | Catch up on Caxadia, the social network, write posts and replies, and draft articles. |
 | [Chaox](plugins/chaox/README.md) | Write Python simulations for Chaox, plan runs and parameter sweeps that you approve, and explain the recorded results. |
