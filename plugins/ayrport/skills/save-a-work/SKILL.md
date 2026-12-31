@@ -136,6 +136,8 @@ holds for it.
 - **Test:** `ayrport_prepare_preview` with both revisions, then give them the Studio link. A project with its source in
   `source/` is built in Studio first, so read it again before this. They test it and save the version there.
 
+A `project` looks like this. Its files have `text`, those of a version have `content`:
+
 ```json
 {"files":[{"path":"index.html","text":"<!doctype html><html lang=\"en\"><title>Low tide</title><p>Beyond the pier<br>the sand appears.</p></html>"}]}
 ```
