@@ -8,12 +8,13 @@ description: Make a browser game that runs on Ayrport and save it there as a pri
 Ayrport plays web games in a sandboxed frame on an address of their own. Many games that work in a normal browser tab
 break there for the same few reasons, so build for the frame from the start.
 
-First call `ayrport_context`. Check the workspace, an `artifact.releaseSchema` of 3, `canUploadFiles` and the current tool list. If missing, stop. Ask for no passwords or tokens. To keep a project editable, follow the private Studio flow in the save-a-work skill.
+Saving needs the "Create and edit multimedia artifacts" permission. If a tool is missing or refused, make the game here all
+the same and name the permission: the person connects Ayrport again and selects it.
 
 ## Build for the frame
 
-**Works:** inline or bundled JavaScript and CSS, canvas, WebGL, WebAssembly on one thread, audio,
-fullscreen, pointer lock, gamepads.
+**Works:** inline or bundled JavaScript and CSS, canvas, WebGL, WebAssembly on one thread, Web Workers (but not in Studio's
+private test), audio, fullscreen, pointer lock, gamepads.
 
 **Doesn't work:**
 
@@ -36,13 +37,23 @@ keyboard is lost on most phones.
 
 ## Save it
 
-Follow the save-a-work skill. For an uploaded build, include a local `index.html` and a schema 3 `ayrport-game.json` with runtime web, action play and category game. Use `ayrport_save_artifact` to submit one inactive version. After any missing files are supplied, check `ayrport_upload_status`, share its private preview when ready and report what you tested. For updates, verify the title ID, then inspect `ayrport_read_version` for the previous package. Do not reconstruct missing source or binaries from a partial listing.
+The skill for saving a work says how, also for a new version, a price and a Studio project. In a game's `ayrport-game.json`,
+`action` is `play` and `categories` has `game`. One file that holds everything is the safest choice in a chat.
+
+For an engine's export, turn off threads and turn off compression in the engine: Ayrport compresses versions itself.
+
+You can't see the game run on Ayrport. Say what you tested, and ask the person to play the private preview, on a phone too.
 
 ## Keep progress
 
-If the person wants progress, request `progress` in the manifest capabilities and bundle a supported copy of `ayrport.v2.js` alongside `index.html`. Load it before the game code. Ayrport adds no SDK automatically. Private Studio tests have no live player services. Check capabilities on a real player launch.
+Load Ayrport's game SDK in `index.html` before the game's own code, as classic JavaScript in a tag with `src="ayrport.v2.js"`.
+When you save with `files`, leave the SDK out: Ayrport adds its own copy. A ZIP needs the file beside `index.html`. Ayrport's
+app serves it at `/sdk/ayrport.v2.js`. Never write it from memory.
 
-It defines `Ayrport` on the page. These calls answer promises:
+In `ayrport-game.json`, list what the game uses in `capabilities`: `progress`, `preferences`, `scores`, `achievements` or
+`rooms`.
+
+The SDK defines `Ayrport` on the page. These calls answer promises:
 
 1. **At the start,** ask `Ayrport.capabilities()`. If neither `canSave` nor `canAutosaveLocally` is true, play without
    saves. Do the same if `Ayrport` isn't there or a call fails: a page opened outside Ayrport has no saves.
@@ -56,9 +67,10 @@ It defines `Ayrport` on the page. These calls answer promises:
    and save once more with the new `revision` and a new key. For a best score, the merge keeps the higher one. Where both
    hold something that can't be merged, ask the player. Never drop the other version silently.
 
-The SDK also has a `game` part, whose `ready()` tells Ayrport that the first
-screen can be played, and leaderboards, achievements and rooms. Ayrport's documentation describes them under "Game
-services SDK".
+Test saves in the private preview of a version. Studio's own test has none.
+
+The SDK also has a `game` part, whose `ready()` tells Ayrport that the first screen can be played, and leaderboards,
+achievements and rooms. Ayrport's documentation describes them under "Game services SDK".
 
 **Scoreboards and achievements:** the game's code names them by a key or an ID, and `ayrport_edit_scoring` sets up what players
 read: a board's `title`, its `order` (`ascending` when less is better, such as a time) and its `format`, and an achievement's
@@ -73,18 +85,16 @@ and `displayMode` to what the game really does with `ayrport_edit_title`, which 
 
 A page without pictures looks empty, so offer some with `ayrport_save_artwork`:
 
-- **A cover**, the first of up to eight pictures, wide and without small detail. You can draw it as SVG. Include the SVG namespace
-  (`xmlns`) and a `viewBox`. Use shapes, paths and gradients. Exclude text, CSS,
-  filters, scripts and links.
+- **A cover**, the first of up to eight pictures, wide and without small detail. You can draw it as SVG, with its `xmlns` and a
+  `viewBox`: shapes, paths and gradients, but no text, CSS, filters, scripts or links.
 - **Screenshots** with `kind` set to `screenshot`. Only a real picture of the game is one, so ask the person for them. Never
   draw one.
 - **A logo**, square, as a file. Lists show it when there is one.
 
-Each needs a description. If the save returns `Waiting` with `upload.page`, share that link privately. Only for `Waiting`
-without `upload.page`, send the missing files directly with the same `titleId` or use Studio. Never resubmit a
-completed save. Once the files are supplied,
-`ayrport_upload_status` says when Ayrport has checked them. On a published game they are visible right after that, so ask before
-you add them. `ayrport_edit_artwork` changes descriptions and the order, and removes pictures, which can't be undone.
+Each needs a description. Files that you can't hand over go in through the link in `upload`, as for a ZIP. For a new link,
+save only the pictures that `ayrport_title` doesn't have yet. `ayrport_upload_status` says when Ayrport has checked them. On a
+published game they are visible right after that, so ask before you add them. `ayrport_edit_artwork` changes descriptions and
+the order, and removes pictures, which can't be undone.
 
 Publishing is a separate step that the person asks for.
 
