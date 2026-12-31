@@ -80,8 +80,9 @@ A page without pictures looks empty, so offer some with `ayrport_save_artwork`:
   draw one.
 - **A logo**, square, as a file. Lists show it when there is one.
 
-Each needs a description. For `Waiting`, share `upload.page` privately if the save returned one. Otherwise send the
-missing files directly with the same `titleId` or use Studio. Once the files are supplied,
+Each needs a description. If the save returns `Waiting` with `upload.page`, share that link privately. Only for `Waiting`
+without `upload.page`, send the missing files directly with the same `titleId` or use Studio. Never resubmit a
+completed save. Once the files are supplied,
 `ayrport_upload_status` says when Ayrport has checked them. On a published game they are visible right after that, so ask before
 you add them. `ayrport_edit_artwork` changes descriptions and the order, and removes pictures, which can't be undone.
 
