@@ -52,8 +52,10 @@ select it.
 - Everything starts as a private draft. Claude publishes only when you ask, and only to the audience you name.
 - Claude can set the price of a draft when you name one. It goes on sale only when you publish it yourself in Ayrport's Creator studio.
 - To save works you need an editor role in the workspace, and uploads count toward its storage.
-- A game keeps progress with the [game SDK](https://ayrport.com/docs/game-services/). Ayrport adds it to a game that Claude saves as
-  text. A ZIP has to contain it.
+- Every title is one `.ayr` file of the open [Ayrport format](https://ayrport.org/), which plays elsewhere too. Claude sends the parts,
+  and Ayrport packs them. What needs photos, sound or film comes as such a file.
+- A game keeps progress with the format's [SDK](https://ayrport.com/docs/game-services/). Ayrport adds it to a game that Claude saves as
+  text.
 - For files that a chat can't pass on, Ayrport gives a link that works for an hour, and you add the file there. It works without
   signing in, so whoever has the link can add the file: don't pass it on.
 - The [engine guide](https://ayrport.com/docs/engines/) has the export settings for Unity, Godot and others.

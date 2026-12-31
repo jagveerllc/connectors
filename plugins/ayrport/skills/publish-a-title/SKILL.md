@@ -15,7 +15,7 @@ the person connects Ayrport again and selects it.
 ## Publish
 
 1. Find the title with `ayrport_titles` and read it with `ayrport_title`. A Studio project without a version is tested
-   and saved as a version in Studio first.
+   and saved as a version in Studio first. A version whose `ayr.json` doesn't say who it is for can't become public.
 2. Give them the version's `previewUrl` if they haven't seen it, and ask who may open it, unless they said so: `Public`
    lists it for everyone, `Unlisted` is for anyone with the link, and `Team` for the members of a Team workspace.
 3. Call `ayrport_publish` with `titleId`, `releaseId`, `audience` and `stateToken`, and give them `publicUrl`.
@@ -28,19 +28,23 @@ on.
 
 ## Edit the listing
 
-`ayrport_edit_title` changes the fields that you send. On a published title people see each change at once, pictures
-too, so show it first and wait for a yes.
+What people read about a title is in its file: name, description, tags, credits, controls, cover and who it is for. To change
+one of these, save a new version, as the skill for saving a work says, and publish that.
+
+The rest belongs to Ayrport. On a published title people see each change at once, so show it first and wait for a yes.
+`ayrport_edit_title` changes the fields that you send:
 
 - `labels` replaces all labels. The keys come from `ayrport_context`.
-- `suitability` is `general`, or `mature` with `contentNotes`.
-- `ayrport_save_artwork` adds pictures and `ayrport_edit_artwork` changes them. The first is the cover. One that is
-  removed is gone for good.
-- `ayrport_edit_release` changes a version's number and its notes on what is new.
+- `supportUrl` is the maker's own page for tips or a shop.
+- `download` lets everyone who can open the title keep it as an `.ayr` file. Only when the person asks for it.
+
+`ayrport_save_artwork` adds a logo and pictures to the page, and `ayrport_edit_artwork` changes them. One that is removed is
+gone for good.
 
 ## Sell it
 
 An owner can have you set the `price` of a draft that was never public, only to an amount that they named. They put it
-on sale themselves in Studio. The version needs the free samples in the skill for saving a work, and a new version of a
+on sale themselves in Studio. The version needs the free sample in the skill for saving a work, and a new version of a
 title on sale needs a review before it goes live. When a sale is refused, fix what it names. Never change the category
 or the price to get around it.
 
