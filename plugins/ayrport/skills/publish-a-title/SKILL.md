@@ -32,8 +32,7 @@ on.
 too, so show it first and wait for a yes.
 
 - `labels` replaces all labels. The keys come from `ayrport_context`.
-- `suitability` is `general`, or `mature` with `contentNotes`. Poems, pictures and music with mature themes can't be
-  published.
+- `suitability` is `general`, or `mature` with `contentNotes`.
 - `ayrport_save_artwork` adds pictures and `ayrport_edit_artwork` changes them. The first is the cover. One that is
   removed is gone for good.
 - `ayrport_edit_release` changes a version's number and its notes on what is new.
@@ -47,7 +46,7 @@ or the price to get around it.
 
 ## Statistics
 
-`ayrport_stats` covers the last 1 to 30 days. Games and stories also have the time people spent and script errors.
+`ayrport_stats` covers the last 1 to 30 days, with the time people spent and script errors.
 Previews don't count, so a draft has none. With a handful of plays, say that it is too early to tell.
 
 `ayrport_catalog` finds public titles, and `ayrport_play` shows how to open one.
