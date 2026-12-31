@@ -36,7 +36,7 @@ keyboard is lost on most phones.
 
 ## Save it
 
-Follow the save-a-work skill. For an uploaded build, include a local `index.html` and a schema 3 `ayrport-game.json` with runtime web, action play and category game. Use `ayrport_save_artifact` to submit one inactive version. Poll `ayrport_upload_status`, share its private preview and report what you tested. For updates, verify the title ID, then inspect `ayrport_read_version` for the previous package. Do not reconstruct missing source or binaries from a partial listing.
+Follow the save-a-work skill. For an uploaded build, include a local `index.html` and a schema 3 `ayrport-game.json` with runtime web, action play and category game. Use `ayrport_save_artifact` to submit one inactive version. After any missing files are supplied, check `ayrport_upload_status`, share its private preview when ready and report what you tested. For updates, verify the title ID, then inspect `ayrport_read_version` for the previous package. Do not reconstruct missing source or binaries from a partial listing.
 
 ## Keep progress
 
@@ -73,13 +73,15 @@ and `displayMode` to what the game really does with `ayrport_edit_title`, which 
 
 A page without pictures looks empty, so offer some with `ayrport_save_artwork`:
 
-- **A cover**, the first of up to eight pictures, wide and without small detail. You can draw it as SVG. The rules for drawings in
-  the skill for saving works apply.
+- **A cover**, the first of up to eight pictures, wide and without small detail. You can draw it as SVG. Include the SVG namespace
+  (`xmlns`) and a `viewBox`. Use shapes, paths and gradients. Exclude text, CSS,
+  filters, scripts and links.
 - **Screenshots** with `kind` set to `screenshot`. Only a real picture of the game is one, so ask the person for them. Never
   draw one.
 - **A logo**, square, as a file. Lists show it when there is one.
 
-Each needs a description. Files that you can't hand over go in through the link in `upload`, as for a ZIP. Then
+Each needs a description. For `Waiting`, share `upload.page` privately if the save returned one. Otherwise send the
+missing files directly with the same `titleId` or use Studio. Once the files are supplied,
 `ayrport_upload_status` says when Ayrport has checked them. On a published game they are visible right after that, so ask before
 you add them. `ayrport_edit_artwork` changes descriptions and the order, and removes pictures, which can't be undone.
 
