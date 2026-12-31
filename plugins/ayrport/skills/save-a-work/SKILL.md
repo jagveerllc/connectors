@@ -16,8 +16,9 @@ Ask only if it is unclear whether this is a new title or an update. Use `ayrport
 Require `artifact.canEditProject`, `artifact.projectFormat` of `artifact-v1` and explicit permission to send the project source to the assistant. Reading or changing project source needs both the write and project permissions.
 
 - For a new project call `ayrport_create_project` with a title, a fresh UUID as `requestId` and a complete `project`. Reuse that UUID only to retry the exact same creation.
-- Call `ayrport_read_project` with `titleId`. Keep both `revision` and `releaseRevision`. If the saved release counter differs, let the person reconcile in Studio.
+- Call `ayrport_read_project` with `titleId`. Keep both `revision` and `releaseRevision`. Check the saved release counter before editing.
 - Review the proposed changes with the person before replacing a draft. Call `ayrport_save_project` with both original revisions, `titleId` and the complete changed project. Omit `revision` only if no draft existed. Keep unaffected files, starter, recipe and existing binary SHA-256 references. Attach new assets in Studio. Exclude generated `dist/` from managed recipes. If a conflict occurs, reread and compare. Never overwrite an edit with a blind retry.
+- If `savedAgainst` differs from `releaseRevision`, a release changed since the last draft save. Show the differences to the creator. Only after explicit approval, use the current `revision` and `releaseRevision` and include the exact previous `savedAgainst` string as `acknowledgeSavedAgainst`. If you cannot verify the differences or approval, return the Studio link. Never send that acknowledgement on ordinary saves.
 - Call `ayrport_prepare_preview` with the returned revisions and title ID. Give the Studio URL to the person to test. Web and Godot projects require a build in Studio first. A successful check does not mean that a browser ran the work.
 
 A simple project looks like this.
